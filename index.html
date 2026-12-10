@@ -3,152 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lightScribe — Direct Disc Labeling</title>
+<title>LightScribe — Direct Disc Labeling</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#333;font:12px/1.5 Verdana,Arial,sans-serif}
-a{color:#cc5500;text-decoration:none}a:hover{text-decoration:underline}
-h1,h2,h3{color:#cc5500;font-family:Arial,sans-serif;margin:0 0 8px}
-h2{font-size:18px}h3{font-size:13px}
-.wrap{width:920px;margin:0 auto;padding:8px}
-.top{display:flex;justify-content:flex-end;gap:4px;margin-bottom:6px}
-.top input{border:1px solid #999;padding:2px 4px;font:11px Verdana;width:160px}
-.btn{background:linear-gradient(#f4f4f4,#ccc);border:1px solid #888;font:11px Verdana;padding:2px 10px;cursor:pointer;color:#222}
-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #cc5500;padding-bottom:6px}
-.logo{font:bold 30px Arial;color:#555;letter-spacing:-1px}.logo b{color:#cc5500}
-.logo small{display:block;font:bold 10px Verdana;letter-spacing:3px;color:#888}
-nav{display:flex;flex-wrap:wrap}
-nav a{background:#cc5500;color:#fff;padding:5px 9px;margin-left:2px;font:bold 11px Verdana}
-nav a.on,nav a:hover{background:#933c00;text-decoration:none}
-.cols{display:flex;gap:14px;margin-top:12px}
-aside{width:205px;flex:none}
-main{flex:1;min-width:0}
-.box{border:1px solid #ddd;padding:8px;margin-bottom:10px;background:#fafafa}
-.box a{display:block}
-.flip{border:1px solid #bbb}
-.flip .ban{background:linear-gradient(90deg,#2a5fa8,#cc5500);color:#fff;font:bold 15px Arial;letter-spacing:4px;padding:8px;text-align:center}
-.flip div.in{padding:8px}.flip input{width:100%;margin:4px 0;border:1px solid #999;padding:3px}
-.msg{color:#3a7a1a;font-weight:bold}
-.hero{display:flex;gap:6px}
-.gold{flex:3;background:linear-gradient(135deg,#ffe28a,#e9a92c);display:flex;flex-direction:column}
-.gold .t{padding:12px;font:bold 20px Arial;color:#6b3d00;display:flex;align-items:center;justify-content:space-between}
-.gold .bar{background:#a66b00;color:#fff;padding:6px 12px;font-weight:bold;margin-top:auto}
-.olive{flex:2;background:#6f7d1c;color:#fff;padding:10px}
-.olive h3{color:#fff}.olive h3 b{display:block;font-size:20px}
-.olive p{margin:8px 0 2px;font:bold 10px Verdana;color:#e5edb5}
-.pb{display:block;background:#fff;color:#4a5410;border-radius:10px;padding:3px 10px;margin:3px 0;font:bold 11px Verdana;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.grid .box a::before,aside a::before{content:"> ";font-weight:bold}
-.lang{display:grid;grid-template-columns:1fr 1fr}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.steps svg{width:100%;height:90px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.buy{display:inline-block;background:#cc5500;color:#fff;padding:7px 14px;font-weight:bold;border:2px outset #e07a30}
-.designer{display:flex;gap:14px;flex-wrap:wrap}
-.ctl{flex:1;min-width:220px}.ctl label{display:block;margin-top:6px;font-weight:bold}
-.ctl input,.ctl select,.ctl textarea{width:100%;padding:3px;border:1px solid #999;font:12px Verdana}
-canvas{width:100%;max-width:340px;height:auto;display:block}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th{background:#cc5500;color:#fff;text-align:left}th,td{border:1px solid #ccc;padding:5px}
-tr:nth-child(even) td{background:#f6f6f6}
-.post{border:1px solid #ddd;margin-bottom:8px}.post .h{background:#eee;padding:3px 8px;font-size:11px}.post p{margin:0;padding:8px}
-.view{display:none}.view.on{display:block}
-footer{border-top:1px solid #ccc;margin-top:14px;padding-top:6px;font-size:10px;color:#888;text-align:center}
-@media(max-width:940px){.wrap{width:100%}header{flex-direction:column;align-items:flex-start;gap:6px}
-.cols,.hero{flex-direction:column}aside{width:100%;order:2}.grid,.steps,.cards{grid-template-columns:1fr}}
+:root{--bg:#181715;--panel:#201f1b;--line:#3a3833;--tx:#f2ece2;--mu:#b8b0a4;--or:#f08a3c;--gd:#e0a93a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Arial,Helvetica,sans-serif}
+a{color:var(--or);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;margin:0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--tx)}.logo:hover{text-decoration:none}
+.logo b{font:800 22px Montserrat,Arial;display:block;line-height:1}.logo small{font-size:10px;letter-spacing:2px;color:var(--mu)}
+.hd{display:flex;align-items:center;gap:20px}.hd a{font-weight:bold}
+.ib{background:none;border:0;color:var(--tx);cursor:pointer;padding:4px}
+#sb{display:none;padding:10px 24px;border-bottom:1px solid var(--line)}#sb.on{display:flex;gap:8px}
+#sb input{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:8px;border-radius:6px}
+#menu{display:none;position:fixed;top:64px;right:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;z-index:6}
+#menu.on{display:block}#menu a{display:block;padding:8px 16px;color:var(--tx)}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px}
+section{border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--line);background:var(--panel);padding:32px}
+.hero>div:first-child{padding-right:32px;border-right:1px solid var(--line)}
+.tag{display:inline-block;background:#3a2a1d;color:var(--or);font:700 12px Montserrat;letter-spacing:2px;padding:5px 10px;border-radius:4px;margin-right:8px}
+.hero h1{font-size:clamp(40px,6vw,80px);line-height:1.05;margin:16px 0}.hero h1 span{color:var(--or)}
+.mu{color:var(--mu)}.lead{font-size:20px}
+.btn{display:inline-block;background:var(--or);color:#2a1606;font-weight:bold;padding:12px 22px;border-radius:8px;margin:8px 16px 0 0}.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.discw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.disc{width:min(320px,70vw);aspect-ratio:1;border-radius:50%;position:relative;
+background:radial-gradient(circle,var(--bg) 0 15%,#3a2a10 15% 16%,transparent 16%),repeating-radial-gradient(circle,#c99327 0 6px,#e8b84a 6px 12px);box-shadow:0 0 0 3px #8a6a2a,0 20px 60px #0008}
+.disc::after{content:"";position:absolute;inset:44%;border:1px solid var(--gd);border-radius:50%}
+.pill{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:13px}.pill::before{content:"● ";color:var(--gd)}
+.kick{color:var(--or);font:700 13px Montserrat;letter-spacing:2px}
+h2{font-size:clamp(30px,4vw,48px)}
+.sub{font:700 20px Montserrat;color:var(--mu);max-width:560px;margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.card .dg{padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line);border-radius:6px;padding:8px 20px;font-size:13px;font-weight:bold;width:80%;text-align:center}
+.chip.o{border-color:var(--or)}.dg i{color:var(--or);font-style:normal;font-size:12px}
+.card .bd{padding:20px}.card h3{font-size:19px;margin-bottom:8px}
+.n{background:var(--or);color:#2a1606;border-radius:4px;padding:2px 7px;font-size:13px;margin-right:6px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}th{color:var(--or);font-family:Montserrat}
+.links a{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:24px}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero>div:first-child{border:0;padding:0 0 24px}header .logo small{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top"><input id="q" placeholder="Pesquisar no site" aria-label="Pesquisar"><button class="btn" id="go">Ir</button></div>
 <header>
-<div class="logo">light<b>Scribe</b><small>DIRECT DISC LABELING</small></div>
-<nav id="nav">
-<a href="#inicio" data-v="inicio">Início</a><a href="#passos" data-v="passos">Primeiros Passos</a><a href="#produtos" data-v="produtos">Produtos</a><a href="#downloads" data-v="downloads">Downloads Windows</a><a href="#foruns" data-v="foruns">Fóruns</a>
-</nav>
+<a class="logo" href="#inicio" aria-label="Início">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#f2ece2" stroke-width="2" stroke-dasharray="2 3"/><circle cx="22" cy="22" r="11" fill="none" stroke="#f2ece2" stroke-width="2.5"/><circle cx="22" cy="22" r="4" fill="#f2ece2"/></svg>
+<span><b>lightScribe</b><small>DIRECT DISC LABELING</small></span></a>
+<div class="hd"><a href="#foruns">Suporte</a>
+<button class="ib" id="bs" aria-label="Pesquisar"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+<button class="ib" id="bm" aria-label="Menu"><svg width="26" height="24" stroke="currentColor" stroke-width="2"><path d="M2 5h22M2 12h22M2 19h22"/></svg></button></div>
 </header>
-<div class="cols">
-<aside>
+<div id="sb"><input id="q" placeholder="Pesquisar no site" aria-label="Pesquisar"><button class="btn" id="go" style="margin:0">Ir</button></div>
+<nav id="menu"><a href="#inicio">Início</a><a href="#passos">Primeiros Passos</a><a href="#produtos">Produtos</a><a href="#downloads">Downloads Windows</a><a href="#foruns">Fóruns</a></nav>
 
-<div class="box"><h3>Marcas de Mídia</h3><a href="#produtos">Verbatim e outras marcas</a></div>
-<div class="box"><h3>Software para Windows</h3><a href="#downloads">Baixar o LightScribe</a></div>
-</div>
-</aside>
-<main>
+<section id="inicio"><div class="wrap"><div class="hero">
+<div><span class="tag">DIRETÓRIO DE RECURSOS</span><span class="mu" style="font-size:13px">TECNOLOGIA DIRECT DISC LABELING</span>
+<h1>LightScribe: Rótulos Direto no Disco <span>▶</span></h1>
+<p class="mu lead">Grave artes, títulos de faixas e identificações com precisão a laser na face superior da sua mídia. Sem fitas adesivas, sem tinta borrada e sem descolamento com o tempo.</p>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.amazon.com.br/Verbatim-16x-LightScribe-M%C3%ADdia-branco/dp/B01L0R38WS/">Comprar agora na Amazon BR</a><a href="#passos">Ver requisitos do sistema &gt;</a></div>
+<div class="discw"><div class="disc" role="img" aria-label="Disco LightScribe dourado"></div><div class="pill">Revestimento termossensível ativado por feixe infravermelho de 780 nm</div></div>
+</div></div></section>
 
-<section class="view" id="v-inicio">
-<div class="hero">
-<div class="gold"><div class="t"><span></span>
-<svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
-<defs><radialGradient id="dg"><stop offset="0" stop-color="#fff6d0"/><stop offset=".6" stop-color="#e8c45a"/><stop offset="1" stop-color="#b88a1c"/></radialGradient></defs>
-<g stroke="#8a6410"><ellipse cx="75" cy="88" rx="68" ry="18" fill="#c99a2e"/><ellipse cx="75" cy="76" rx="68" ry="18" fill="#d8ad3f"/><ellipse cx="75" cy="64" rx="68" ry="18" fill="url(#dg)"/></g>
-<ellipse cx="75" cy="64" rx="12" ry="3.5" fill="#fff" stroke="#8a6410"/>
-<text x="75" y="50" text-anchor="middle" font="bold" font-size="10" fill="#6b3d00" font-family="Arial">DVD+R</text></svg></div>
-<div class="bar">Compre CDs e DVDs LightScribe online por menos</div></div>
-<div class="olive"><h3>CLIQUE ABAIXO PARA <b>Comprar agora!</b></h3>
-<p>BRASIL / ONLINE</p><a class="pb" target="_blank" rel="noopener noreferrer" href="https://www.amazon.com.br/Verbatim-16x-LightScribe-M%C3%ADdia-branco/dp/B01L0R38WS/">AMAZON BR (DVD+R)</a>
-</div>
-</div>
+<section id="passos"><div class="wrap">
+<div class="kick">PROCESSO EM 3 ETAPAS</div><h2>Como Começar</h2>
+<p class="sub">Tudo o que você precisa para gravar rótulos no seu drive óptico compatível.</p>
 <div class="grid">
-<div class="box"><h3>Conceitos Básicos</h3><a href="#passos">Como funciona</a><a href="#produtos">Mídias compatíveis</a>
-<h3 style="margin-top:8px">Idioma</h3><div class="lang"><a href="#inicio">Português</a><a href="#inicio">English</a><a href="#inicio">Español</a><a href="#inicio">Deutsch</a></div></div>
+<div class="card"><div class="dg"><div class="chip">◎ Drive Gravador</div><i>▼</i><div class="chip o">→ Logo na bandeja</div></div><div class="bd"><h3><span class="n">01</span>Gravador Compatível</h3><p class="mu">Confira se o drive interno ou USB tem o logotipo LightScribe na bandeja. O laser do próprio drive grava a imagem.</p></div></div>
+<div class="card"><div class="dg"><div class="chip">◎ Mídia dourada</div><i>▼</i><div class="chip o">→ Face do rótulo para baixo</div></div><div class="bd"><h3><span class="n">02</span>Mídia Especial</h3><p class="mu">Use CDs ou DVDs com revestimento LightScribe. Discos comuns não funcionam.</p></div></div>
+<div class="card"><div class="dg"><div class="chip">◎ System Software</div><i>▼</i><div class="chip o">→ Simple Labeler</div></div><div class="bd"><h3><span class="n">03</span>Software Windows</h3><p class="mu">Instale primeiro o System Software e depois um programa de rótulos. Vire o disco e grave.</p></div></div>
+</div></div></section>
 
-<div class="box"><h3>Caixa de Ferramentas</h3><a href="#downloads">System Software</a><a href="#foruns">Dicas Windows 10/11</a><a href="#foruns">Discussões antigas</a></div>
+<section id="produtos"><div class="wrap">
+<div class="kick">MÍDIAS COMPATÍVEIS</div><h2>Produtos</h2><p class="sub">Escolha a mídia pelo espaço de que você precisa.</p>
+<div class="grid">
+<div class="card"><div class="bd"><h3>CD-R LightScribe</h3><p class="mu">700 MB / 80 min<br>Velocidade até 52x</p></div></div>
+<div class="card"><div class="bd"><h3>DVD+R / DVD-R</h3><p class="mu">4,7 GB / 120 min<br>Velocidade até 16x</p></div></div>
+<div class="card"><div class="bd"><h3>Marcas</h3><p class="mu">Verbatim, HP, Memorex, Imation e outras com o selo LightScribe.</p></div></div>
 </div>
-</section>
+<a class="btn" style="margin-top:24px" target="_blank" rel="noopener noreferrer" href="https://www.amazon.com.br/Verbatim-16x-LightScribe-M%C3%ADdia-branco/dp/B01L0R38WS/">Comprar Verbatim DVD+R LightScribe (10 unid.) na Amazon.com.br</a>
+</div></section>
 
-<section class="view" id="v-passos">
-<h2>Primeiros Passos</h2><p>Três coisas para gravar rótulos direto no disco:</p>
-<div class="steps">
-<div class="box"><svg viewBox="0 0 120 90"><rect x="10" y="30" width="100" height="30" rx="3" fill="#ddd" stroke="#666"/><rect x="18" y="40" width="60" height="4" fill="#999"/><circle cx="96" cy="45" r="4" fill="#cc5500"/></svg><h3>1. Drive LightScribe</h3>Verifique se seu gravador tem o logotipo LightScribe na bandeja. O laser do próprio drive grava a imagem.</div>
-<div class="box"><svg viewBox="0 0 120 90"><circle cx="60" cy="45" r="40" fill="#e8c45a" stroke="#8a6410"/><circle cx="60" cy="45" r="14" fill="#f5f5f5" stroke="#8a6410"/><circle cx="60" cy="45" r="5" fill="#fff" stroke="#666"/></svg><h3>2. Mídia especial</h3>Use CDs ou DVDs com revestimento LightScribe, de cor dourada. Discos comuns não funcionam.</div>
-<div class="box"><svg viewBox="0 0 120 90"><rect x="15" y="12" width="90" height="56" fill="#2a5fa8" stroke="#333"/><rect x="21" y="18" width="78" height="44" fill="#cfe2f8"/><rect x="45" y="68" width="30" height="10" fill="#999"/></svg><h3>3. Software Windows</h3>Instale primeiro o System Software e depois um programa de rótulos, como o Simple Labeler. Vire o disco e grave.</div>
-</div>
-</section>
+<section id="downloads"><div class="wrap">
+<div class="kick">WINDOWS XP, 7, 8, 10 E 11</div><h2>Downloads Windows</h2><p class="sub">Instale o System Software antes do programa de rótulos.</p>
+<div class="tbl"><table><tr><th>Software</th><th>Versão</th><th>Tamanho</th><th>Download</th></tr>
+<tr><td>LightScribe para Windows (.zip com System Software, Simple Labeler e Template Labeler)</td><td>1.18.27.10</td><td>42 kb</td><td><a target="_blank" rel="noopener noreferrer" href="https://archive.org/download/lightscribe_202612/lightscribe.zip">Baixar .zip &gt;</a></td></tr></table></div>
+</div></section>
 
-<section class="view" id="v-produtos">
-<h2>Produtos</h2>
-<div class="cards">
-<div class="box"><h3>CD-R LightScribe</h3>700 MB / 80 min<br>Velocidade até 52x<br>Rótulo em tons de sépia</div>
-<div class="box"><h3>DVD+R / DVD-R</h3>4,7 GB / 120 min<br>Velocidade até 16x<br>Ideal para backups</div>
-<div class="box"><h3>Marcas oficiais</h3>Verbatim, HP, Memorex, Imation e outras com o selo LightScribe.</div>
-</div>
-<a class="buy" target="_blank" rel="noopener noreferrer" href="https://www.amazon.com.br/Verbatim-16x-LightScribe-M%C3%ADdia-branco/dp/B01L0R38WS/">Comprar Verbatim DVD+R LightScribe (10 unid.) na Amazon.com.br</a>
-</section>
-
-
-
-<section class="view" id="v-downloads">
-<h2>Downloads Windows</h2><p>Compatível com Windows XP, 7, 8, 10 e 11 (32 e 64 bits). Instale o System Software primeiro.</p><div class="tbl"><table><tr><th>Software</th><th>Versão</th><th>Tamanho</th><th>Download</th></tr><tr><td>LightScribe para Windows (.zip com System Software, Simple Labeler e Template Labeler)</td><td>1.18.27.10</td><td>42 MB</td><td><a target="_blank" rel="noopener noreferrer" href="https://archive.org/details/lightscribe_202612">&gt; Baixar .zip</a></td></tr></table></div>
-
-</section>
-
-<section class="view" id="v-foruns">
-<h2>Fóruns</h2><p>O fórum oficial do LightScribe saiu do ar e não encontramos nenhum fórum ativo dedicado. Estas discussões antigas, em inglês, ainda ajudam:</p><div class="box"><a target="_blank" rel="noopener noreferrer" href="https://forum.videohelp.com/threads/310833-Is-anyone-here-a-user-on-the-Lightscribe-com-forum">&gt; VideoHelp — drives e mídias LightScribe</a><a target="_blank" rel="noopener noreferrer" href="https://www.tek-tips.com/threads/lightscribe-problems-anyone-else.1423727">&gt; Tek-Tips — problemas com o Simple Labeler</a><a target="_blank" rel="noopener noreferrer" href="https://community.hpe.com/t5/optical-jukeboxes-and-drives/lightscribe-issues-all-dvdwriters/m-p/608241">&gt; Comunidade HPE — problemas em gravadores de DVD</a><a target="_blank" rel="noopener noreferrer" href="https://forums.gentoo.org/viewtopic.php?p=2619014">&gt; Gentoo — LightScribe no Linux</a></div></section>
-
-
-</main></div>
-<footer>Site de fã, retrô, sem afiliação oficial. Links externos abrem em nova aba.</footer>
-</div>
+<section id="foruns"><div class="wrap">
+<div class="kick">SUPORTE</div><h2>Fóruns</h2>
+<p class="sub">O fórum oficial saiu do ar e não há fórum ativo dedicado. Estas discussões antigas, em inglês, ainda ajudam:</p>
+<div class="links">
+<a target="_blank" rel="noopener noreferrer" href="https://forum.videohelp.com/threads/310833-Is-anyone-here-a-user-on-the-Lightscribe-com-forum">VideoHelp: drives e mídias LightScribe &gt;</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.tek-tips.com/threads/lightscribe-problems-anyone-else.1423727">Tek-Tips: problemas com o Simple Labeler &gt;</a>
+<a target="_blank" rel="noopener noreferrer" href="https://community.hpe.com/t5/optical-jukeboxes-and-drives/lightscribe-issues-all-dvdwriters/m-p/608241">Comunidade HPE: problemas em gravadores de DVD &gt;</a>
+<a target="_blank" rel="noopener noreferrer" href="https://forums.gentoo.org/viewtopic.php?p=2619014">Gentoo: LightScribe no Linux &gt;</a></div>
+</div></section>
+<footer>Site de fã, sem afiliação oficial. Links externos abrem em nova aba.</footer>
 <script>
-const views=["inicio","passos","produtos","downloads","foruns"];
-function show(v){if(!views.includes(v))v="inicio";
-document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
-}
-addEventListener("hashchange",()=>{show(location.hash.slice(1));scrollTo(0,0)});
-show(location.hash.slice(1));
-
-// Busca
-function busca(){const q=document.getElementById("q").value.trim().toLowerCase();if(!q)return;
-const hit=views.find(v=>document.getElementById("v-"+v).textContent.toLowerCase().includes(q)||v.includes(q));
-if(hit)location.hash=hit;else alert("Nada encontrado para “"+q+"”. Tente outra palavra.");}
-document.getElementById("go").onclick=busca;
-document.getElementById("q").onkeydown=e=>{if(e.key==="Enter")busca()};
-
-
-
+const $=id=>document.getElementById(id);
+$("bm").onclick=()=>$("menu").classList.toggle("on");
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("menu").classList.remove("on"));
+$("bs").onclick=()=>{$("sb").classList.toggle("on");$("q").focus()};
+function busca(){const q=$("q").value.trim().toLowerCase();if(!q)return;
+const s=[...document.querySelectorAll("section")].find(x=>x.textContent.toLowerCase().includes(q));
+if(s)s.scrollIntoView();else $("q").value="Nada encontrado";}
+$("go").onclick=busca;$("q").onkeydown=e=>{if(e.key==="Enter")busca()};
 </script>
 </body>
 </html>
